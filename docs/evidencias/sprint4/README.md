@@ -78,3 +78,19 @@ hallazgos con una imagen de Debian 10) en
 
 ![Mail del escaneo de ECR](DEVOPS-46-mail-escaneo-ecr.png)
 
+
+### Aviso real sobre las imágenes de Tero (29/11/2026)
+
+Media hora después de la prueba, al publicarse en ECR las imágenes de tero-app
+`caf3eec` (merge del PR #33), la Lambda avisó de hallazgos **que Trivy no
+reportaba** (Trivy 0.76.1 sobre la misma imagen base no lista esas CVE):
+
+- ui, admin y checkout (`node:22.23.5-alpine3.24`): 1 CRITICAL en `zlib`
+  (CVE-2026-4738) y 4 HIGH en `openssl` 3.5.9-r0.
+- cart (Debian 12): 13 HIGH en `sqlite3`, `krb5` y `util-linux`.
+
+Es el caso para el que se agregó la segunda opinión de ECR: dos escáneres con
+bases de vulnerabilidades distintas. La respuesta está en el informe de
+seguridad de tero-app (sección de detección en tiempo de ejecución).
+
+![Avisos de ECR sobre las imágenes de caf3eec](DEVOPS-46-alertas-ecr-imagenes-reales.png)
