@@ -66,3 +66,15 @@ Test después del deploy de tero-app, con las 3 alarmas en OK:
 Prod, con 2 tareas por servicio:
 
 ![Dashboard de prod](DEVOPS-49-dashboard-prod.png)
+
+## DEVOPS-46: aviso del escaneo de ECR
+
+29/11/2026. Se subió una imagen vieja (`python:3.12.0-slim-bookworm`) a un
+repositorio temporal `tero/prueba-escaneo`. ECR la escaneó, EventBridge
+disparó la Lambda `tero-alertas-escaneo-ecr` y llegó el mail por SNS
+(`tero-seguridad`). Procedimiento y detalle de la primera prueba (que dio 0
+hallazgos con una imagen de Debian 10) en
+[alertas-escaneo-ecr.md](../../seguridad/alertas-escaneo-ecr.md#cómo-probarlo-evidencia).
+
+![Mail del escaneo de ECR](DEVOPS-46-mail-escaneo-ecr.png)
+
