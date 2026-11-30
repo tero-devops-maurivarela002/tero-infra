@@ -75,10 +75,18 @@ REG=$ACCOUNT.dkr.ecr.us-east-1.amazonaws.com
 aws ecr create-repository --repository-name tero/prueba-escaneo \
   --image-scanning-configuration scanOnPush=true >/dev/null
 aws ecr get-login-password | docker login --username AWS --password-stdin $REG
-docker pull python:3.7-slim-buster          # imagen vieja, con CVE conocidas
-docker tag python:3.7-slim-buster $REG/tero/prueba-escaneo:vieja
+docker pull python:3.12.0-slim-bookworm     # imagen vieja (oct/2023), con CVE conocidas
+docker tag python:3.12.0-slim-bookworm $REG/tero/prueba-escaneo:vieja
 docker push $REG/tero/prueba-escaneo:vieja
 ```
+
+La imagen tiene que ser vieja **pero de un sistema operativo con soporte**. La
+primera prueba se hizo con `python:3.7-slim-buster` (Debian 10, fuera de
+soporte): ECR terminó el escaneo en `COMPLETE` pero sin ningún hallazgo, porque
+ya no tiene datos de CVE para esa versión. La Lambda recibió el evento y, sin
+conteos, solo dejó `sin vulnerabilidades graves` en el log, que es lo correcto.
+Ojo con esto: **0 hallazgos no siempre quiere decir imagen segura**; también
+puede ser una imagen que el escáner no sabe analizar.
 
 En 1 o 2 minutos llega el mail. Para ver qué hizo la Lambda:
 
@@ -94,3 +102,12 @@ aws ecr delete-repository --repository-name tero/prueba-escaneo --force
 
 Antes hay que confirmar la suscripción: después del primer apply llega un mail
 de AWS Notifications para el topic `tero-seguridad` (**Confirm subscription**).
+
+### Resultado de la prueba (29/11/2026)
+
+Con `python:3.12.0-slim-bookworm`: **17 CRITICAL y 101 HIGH**. El mail llegó
+alrededor de un minuto después del push, con las primeras 10 CVE (CRITICAL
+primero) y el link al resultado. Evidencia en
+[DEVOPS-46-mail-escaneo-ecr.png](../evidencias/sprint4/DEVOPS-46-mail-escaneo-ecr.png)
+(sin el pie con el link de desuscripción).
+
