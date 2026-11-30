@@ -12,5 +12,6 @@ Cada ADR cuenta una decisión con su **contexto**, la **decisión**, las **alter
 | [ADR-006](https://github.com/tero-devops-maurivarela002/tero-app/blob/develop/docs/adr/ADR-006-tests-de-integracion-con-newman.md) | Tests de integración con Newman como gate entre ambientes | tero-app |
 | [ADR-007](ADR-007-observabilidad-con-cloudwatch.md) | Observabilidad con CloudWatch | tero-infra |
 | [ADR-008](ADR-008-lambda-de-alertas-de-escaneo.md) | Lambda de alertas del escaneo de ECR (serverless) | tero-infra |
+| [ADR-009](https://github.com/tero-devops-maurivarela002/tero-app/blob/develop/docs/adr/ADR-009-estructura-de-los-pipelines.md) | Cuántos pipelines hay y por qué (app e infra) | tero-app |
 
 Las lecciones aprendidas del proyecto están en [tero-app/docs/lecciones-aprendidas.md](https://github.com/tero-devops-maurivarela002/tero-app/blob/develop/docs/lecciones-aprendidas.md).
