@@ -47,7 +47,7 @@ terraform apply ──(write-only)──► Secrets Manager ──(valueFrom, al
 
 **Impacto esperado:** entre que RDS cambia la contraseña y las tareas nuevas quedan sanas (1 a 3 minutos), las tareas viejas siguen con sus conexiones abiertas, pero una conexión **nueva** de una tarea vieja falla. En dev no importa; en prod conviene rotar en un horario de poco tráfico. La mejora para cero cortes es usar dos usuarios de base y alternarlos (queda como mejora).
 
-**test y prod:** el pipeline hoy aplica solo dev. En test/prod se hace el mismo PR y, después del merge, el apply a mano desde CloudShell con `-var-file=envs/<entorno>.tfvars` (ver README).
+**test y prod:** se sube la versión en `envs/test.tfvars` o `envs/prod.tfvars` y el cambio sigue Git Flow: PR a `develop`, después a `main`. Al mergear a `main`, el pipeline aplica test y, con aprobación manual, prod (DEVOPS-28). El plan de test y prod se revisa en el PR a `main`.
 
 ### B. Panel de administración
 

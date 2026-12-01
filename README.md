@@ -1,6 +1,6 @@
 # tero-infra
 
-Infraestructura como código (Terraform) de Tero en AWS. La aplicación y sus pipelines están en [tero-app](https://github.com/tero-devops-maurivarela002/tero-app).
+Infraestructura como código (Terraform) de Tero en AWS. La aplicación y sus pipelines están en [tero-app](https://github.com/tero-devops-maurivarela002/tero-app). El [README de tero-app](https://github.com/tero-devops-maurivarela002/tero-app#readme) es la entrada a todo el proyecto: observaciones del auditor y su evidencia, deploy paso a paso, diagramas y mapa de la documentación.
 
 ## Estructura
 
@@ -23,7 +23,7 @@ Infraestructura como código (Terraform) de Tero en AWS. La aplicación y sus pi
 | `scripts/inicializar-db.sh` | Corre la tarea `db-init` que crea `catalogdb`, `cartdb` y la tabla `cart_items`. |
 | `scripts/terraform-ambiente.sh` | Plan, apply (con db-init) o destroy de un ambiente: lo usa el pipeline y se puede correr en CloudShell. |
 | `docs/runbooks/` | Prender el lab de nuevo y apagarlo, rotación de secretos y qué hacer con cada alarma. |
-| `docs/adr/` | Decisiones de arquitectura (ADR). |
+| `docs/adr/` | Decisiones de arquitectura: ver el [índice](docs/adr/README.md) (ADR-001 a ADR-009, entre los dos repos). |
 
 ## Prerrequisitos
 

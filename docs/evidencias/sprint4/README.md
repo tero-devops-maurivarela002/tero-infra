@@ -35,3 +35,62 @@ sana en los 2 últimos minutos) y la alarma se recuperó sola:
 Las alarmas de errores 5xx y latencia p95 (DEVOPS-51) usan el mismo topic y se
 ven en verde (OK) en el dashboard. A los mails se les recortó el pie con el link
 de desuscripción.
+
+## DEVOPS-28: ambientes test y prod, prod con aprobación manual
+
+25/11/2026, merge de `develop` a `main` (PR #16). El pipeline aplicó test solo y
+se frenó antes de tocar prod: el job `apply prod` usa el environment
+`production`, que exige la aprobación de uno de los dos integrantes.
+
+![Prod esperando aprobación](DEVOPS-28-prod-esperando-aprobacion.png)
+
+La aprobación, con el comentario de por qué se aprueba (test ya estaba OK):
+
+![Aprobación de prod](DEVOPS-28-aprobacion-prod.png)
+
+## DEVOPS-49: dashboards de test y prod
+
+Cada ambiente tiene su dashboard (`tero-<ambiente>-operacion`), creado por el
+mismo módulo con sus propios umbrales.
+
+Test recién creado: la alarma de disponibilidad está en ALARM porque las tareas
+todavía no tenían la imagen desplegada (la alarma trata "sin datos" como caída,
+a propósito):
+
+![Dashboard de test recién creado](DEVOPS-49-dashboard-test-recien-creado.png)
+
+Test después del deploy de tero-app, con las 3 alarmas en OK:
+
+![Dashboard de test](DEVOPS-49-dashboard-test.png)
+
+Prod, con 2 tareas por servicio:
+
+![Dashboard de prod](DEVOPS-49-dashboard-prod.png)
+
+## DEVOPS-46: aviso del escaneo de ECR
+
+29/11/2026. Se subió una imagen vieja (`python:3.12.0-slim-bookworm`) a un
+repositorio temporal `tero/prueba-escaneo`. ECR la escaneó, EventBridge
+disparó la Lambda `tero-alertas-escaneo-ecr` y llegó el mail por SNS
+(`tero-seguridad`). Procedimiento y detalle de la primera prueba (que dio 0
+hallazgos con una imagen de Debian 10) en
+[alertas-escaneo-ecr.md](../../seguridad/alertas-escaneo-ecr.md#cómo-probarlo-evidencia).
+
+![Mail del escaneo de ECR](DEVOPS-46-mail-escaneo-ecr.png)
+
+
+### Aviso real sobre las imágenes de Tero (29/11/2026)
+
+Media hora después de la prueba, al publicarse en ECR las imágenes de tero-app
+`caf3eec` (merge del PR #33), la Lambda avisó de hallazgos **que Trivy no
+reportaba** (Trivy 0.76.1 sobre la misma imagen base no lista esas CVE):
+
+- ui, admin y checkout (`node:22.23.5-alpine3.24`): 1 CRITICAL en `zlib`
+  (CVE-2026-4738) y 4 HIGH en `openssl` 3.5.9-r0.
+- cart (Debian 12): 13 HIGH en `sqlite3`, `krb5` y `util-linux`.
+
+Es el caso para el que se agregó la segunda opinión de ECR: dos escáneres con
+bases de vulnerabilidades distintas. La respuesta está en el informe de
+seguridad de tero-app (sección de detección en tiempo de ejecución).
+
+![Avisos de ECR sobre las imágenes de caf3eec](DEVOPS-46-alertas-ecr-imagenes-reales.png)
